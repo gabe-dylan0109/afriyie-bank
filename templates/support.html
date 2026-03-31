@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support - Afriyie Bank</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    
+    <!-- Mobile Menu Overlay -->
+    <div id="overlay" class="fixed inset-0 bg-black/50 z-30 hidden md:hidden"></div>
+
+    <div class="flex h-screen">
+        <!-- 1. Sidebar -->
+        <div id="sidebar" class="w-64 bg-blue-800 text-white flex flex-col fixed inset-y-0 left-0 z-40
+                    transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out">
+            
+            <div class="p-6 flex justify-between items-center border-b border-blue-700">
+                <span class="text-2xl font-bold">Afriyie Bank</span>
+                <button id="close-menu-btn" class="md:hidden text-white">
+                    <i class="ph-fill ph-x text-2xl"></i>
+                </button>
+            </div>
+
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-700">
+                    <i class="ph-fill ph-house text-xl"></i> Dashboard
+                </a>
+                <a href="{{ url_for('transactions') }}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-700">
+                    <i class="ph ph-arrows-left-right text-xl"></i> Transactions
+                </a>
+                <a href="{{ url_for('transfer') }}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-700">
+                    <i class="ph ph-arrow-up-right text-xl"></i> Transfer Money
+                </a>
+                <a href="{{ url_for('pay_bills') }}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-700">
+                    <i class="ph ph-receipt text-xl"></i> Pay Bills
+                </a>
+            </nav>
+            <nav class="p-4 border-t border-blue-700 space-y-2">
+                <a href="{{ url_for('support') }}" class="flex items-center gap-3 p-3 rounded-lg bg-blue-900">
+                    <i class="ph ph-question text-xl"></i> Support
+                </a>
+                <a href="{{ url_for('settings') }}" class="flex items-center gap-3 p-3 rounded-lg hover:bg-blue-700">
+                    <i class="ph-fill ph-gear text-xl"></i> Settings
+                </a>
+            </nav>
+        </div>
+
+        <!-- 2. Main Content Area -->
+        <div class="flex-1 flex flex-col md:ml-64">
+            <header class="bg-white p-6 border-b flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <button id="open-menu-btn" class="md:hidden text-gray-800">
+                        <i class="ph-fill ph-list text-3xl"></i>
+                    </button>
+                    <h1 class="text-3xl font-bold text-gray-800">Support</h1>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <span class="text-gray-700 hidden sm:inline">Welcome, <strong>{{ user.username }}</strong>!</span>
+                    <div class="w-10 h-10 rounded-full bg-blue-800 text-white flex items-center justify-center font-bold">
+                        {{ user.username[0].upper() }}{{ user.username[-1].upper() }}
+                    </div>
+                    <form action="{{ url_for('logout') }}" method="GET">
+                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg font-medium">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </header>
+            
+            <!-- Main Content -->
+            <main class="flex-1 p-4 md:p-8 overflow-y-auto">
+                <div class="max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow-md">
+                    <h2 class="text-xl font-bold text-gray-800 mb-6">Contact Support</h2>
+
+                    <!-- Flash Messages -->
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                            <div class="{% if category == 'success' %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %} p-4 rounded-lg mb-6">
+                                {{ message }}
+                            </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+
+                    <form action="{{ url_for('support') }}" method="POST">
+                        <div class="space-y-6">
+                            <div>
+                                <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+                                <input type="text" id="subject" name="subject" class="mt-1 block w-full border border-gray-300 rounded-lg p-3" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+                                <textarea id="message" name="message" rows="6" class="mt-1 block w-full border border-gray-300 rounded-lg p-3" required></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg font-medium text-lg hover:bg-blue-700">
+                                    Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const openBtn = document.getElementById('open-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+
+        function openMenu() {
+            sidebar.classList.remove('-translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function closeMenu() {
+            sidebar.classList.add('-translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        openBtn.addEventListener('click', openMenu);
+        closeBtn.addEventListener('click', closeMenu);
+        overlay.addEventListener('click', closeMenu);
+    </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 Afriyie Bank is a custom-built, purposely vulnerable web application designed to simulate a realistic fintech environment for penetration testing and security research. The application was developed to demonstrate the exploitation of common web vulnerabilities (OWASP Top 10) and to practice secure code review methodologies.
 
 **Skills Demonstrated:**
-- Full-Stack Web Development (Python/Flask, SQLite)
+- Full-Stack Web Development (Python/Flask, SQLite) 
 - Frontend Vulnerability Exploitation (Reflected XSS)
 - Backend Misconfiguration Analysis
 - Secure Code Auditing
